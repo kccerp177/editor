@@ -71,9 +71,22 @@ class Hole {
   }
 
   static selectToolDrawingHole(state, sceneComponentType) {
+    let layer = state.getIn(['scene', 'layers', state.scene.selectedLayer]);
+    let lines = layer.get('lines');
+
+    // Check if there are any walls (lines) available
+    if (!lines || lines.isEmpty()) {
+      // Show warning message: "벽 요소를 먼저 그려주세요"
+      state = state.set('warnings', state.get('warnings').push({
+        date: Date.now(),
+        warning: '벽 요소를 먼저 그려주세요'
+      }));
+      
+      return {updatedState: state};
+    }
 
     let snapElements = (new List()).withMutations(snapElements => {
-      let {lines, vertices} = state.getIn(['scene', 'layers', state.scene.selectedLayer]);
+      let vertices = layer.get('vertices');
 
       lines.forEach(line => {
         let {x: x1, y: y1} = vertices.get(line.vertices.get(0));

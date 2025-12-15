@@ -101,7 +101,20 @@ class Project{
 
   static undo(state) {
     let sceneHistory = state.sceneHistory;
+    
+    // Initialize redoList if it doesn't exist
+    if (!sceneHistory.redoList) {
+      sceneHistory = sceneHistory.set('redoList', new Map().set('list', new List()));
+    }
+    
     if (state.scene === sceneHistory.last && sceneHistory.list.size > 1) {
+      // Save current state to redo list before undoing
+      let currentState = state.scene;
+      sceneHistory = sceneHistory.update('redoList', redoList => {
+        if (!redoList) redoList = new Map().set('list', new List());
+        return redoList.update('list', list => list.push(currentState));
+      });
+      
       sceneHistory = history.historyPop(sceneHistory);
     }
 
@@ -110,6 +123,36 @@ class Project{
       scene: sceneHistory.last,
       sceneHistory: history.historyPop(sceneHistory)
     });
+
+    return { updatedState: state };
+  }
+
+  static redo(state) {
+    let sceneHistory = state.sceneHistory;
+    
+    // Initialize redoList if it doesn't exist
+    if (!sceneHistory.redoList) {
+      sceneHistory = sceneHistory.set('redoList', new Map().set('list', new List()));
+    }
+    
+    if (sceneHistory.redoList && sceneHistory.redoList.get('list') && sceneHistory.redoList.get('list').size > 0) {
+      let currentState = state.scene;
+      let nextState = sceneHistory.redoList.get('list').last();
+      
+      // Push current state to undo history
+      sceneHistory = history.historyPush(sceneHistory, currentState);
+      
+      // Remove from redo list
+      sceneHistory = sceneHistory.update('redoList', redoList => 
+        redoList.update('list', list => list.pop())
+      );
+      
+      state = state.merge({
+        mode: MODE_IDLE,
+        scene: nextState,
+        sceneHistory: sceneHistory.set('last', nextState)
+      });
+    }
 
     return { updatedState: state };
   }

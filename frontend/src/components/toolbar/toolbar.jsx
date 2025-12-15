@@ -1,10 +1,13 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { MdSettings, MdUndo, MdDirectionsRun } from 'react-icons/md';
+import { MdSettings, MdUndo, MdRedo, MdDirectionsRun } from 'react-icons/md';
 import { FaFile, FaMousePointer, FaPlus } from 'react-icons/fa';
 import ToolbarButton from './toolbar-button';
 import ToolbarSaveButton from './toolbar-save-button';
 import ToolbarLoadButton from './toolbar-load-button';
+import ToolbarWallButton from './toolbar-wall-button';
+import ToolbarDoorButton from './toolbar-door-button';
+import ToolbarWindowButton from './toolbar-window-button';
 import If from '../../utils/react-if';
 import {
   MODE_IDLE,
@@ -107,6 +110,18 @@ export default class Toolbar extends Component {
         </ToolbarButton>
       },
       {
+        index: 3.5, condition: true,
+        dom: <ToolbarWallButton state={state} />
+      },
+      {
+        index: 3.6, condition: true,
+        dom: <ToolbarDoorButton state={state} />
+      },
+      {
+        index: 3.7, condition: true,
+        dom: <ToolbarWindowButton state={state} />
+      },
+      {
         index: 4, condition: true, dom: <ToolbarButton
           active={[MODE_3D_VIEW].includes(mode)}
           tooltip={translator.t('3D View')}
@@ -140,6 +155,14 @@ export default class Toolbar extends Component {
       },
       {
         index: 8, condition: true, dom: <ToolbarButton
+          active={false}
+          tooltip={translator.t('Redo (CTRL-Y)')}
+          onClick={event => projectActions.redo()}>
+          <MdRedo />
+        </ToolbarButton>
+      },
+      {
+        index: 9, condition: true, dom: <ToolbarButton
           active={[MODE_CONFIGURING_PROJECT].includes(mode)}
           tooltip={translator.t('Configure project')}
           onClick={event => projectActions.openProjectConfigurator()}>

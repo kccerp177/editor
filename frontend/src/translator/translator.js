@@ -1,8 +1,9 @@
 import EN from './en'
 import IT from './it'
 import RU from './ru'
+import KO from './ko'
 
-const DEFAULT_LOCALE = 'en'
+const DEFAULT_LOCALE = 'ko'
 
 export default class Translator {
   constructor() {
@@ -12,6 +13,7 @@ export default class Translator {
     this.registerTranslation('en', EN)
     this.registerTranslation('it', IT)
     this.registerTranslation('ru', RU)
+    this.registerTranslation('ko', KO)
 
     let locale = null
     let languages = Translator.getBrowserLanguages()
