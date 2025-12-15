@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.floorplan.mapper.ApartmentMapper">
+
+    <!-- Result Map -->
+    <resultMap id="ApartmentResultMap" type="com.floorplan.entity.Apartment">
+        <id property="aptId" column="apt_id"/>
+        <result property="aptName" column="apt_name"/>
+        <result property="jibunAddress" column="jibun_address"/>
+        <result property="roadAddress" column="road_address"/>
+        <result property="city" column="city"/>
+        <result property="county" column="county"/>
+        <result property="town" column="town"/>
+        <result property="buildingType" column="building_type"/>
+        <result property="entranceType" column="entrance_type"/>
+        <result property="constructionCompany" column="construction_company"/>
+        <result property="managementOffice" column="management_office"/>
+        <result property="useYn" column="use_yn"/>
+        <result property="createdDt" column="created_dt"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedBy" column="updated_by"/>
+    </resultMap>
+
+    <!-- 주소 또는 아파트명으로 검색 -->
+    <select id="searchByAddressOrName" resultMap="ApartmentResultMap">
+        SELECT
+            apt_id,
+            apt_name,
+            jibun_address,
+            road_address,
+            city,
+            county,
+            town,
+            building_type,
+            entrance_type,
+            construction_company,
+            management_office,
+            use_yn,
+            created_dt,
+            updated_at,
+            created_by,
+            updated_by
+        FROM apartments
+        WHERE use_yn = 'Y'
+          AND (
+              LOWER(apt_name) LIKE CONCAT('%', LOWER(#{query}), '%')
+              OR LOWER(road_address) LIKE CONCAT('%', LOWER(#{query}), '%')
+              OR LOWER(jibun_address) LIKE CONCAT('%', LOWER(#{query}), '%')
+          )
+        ORDER BY apt_name
+        LIMIT 10
+    </select>
+
+    <!-- apt_id로 아파트 조회 -->
+    <select id="findByAptId" resultMap="ApartmentResultMap">
+        SELECT
+            apt_id,
+            apt_name,
+            jibun_address,
+            road_address,
+            city,
+            county,
+            town,
+            building_type,
+            entrance_type,
+            construction_company,
+            management_office,
+            use_yn,
+            created_dt,
+            updated_at,
+            created_by,
+            updated_by
+        FROM apartments
+        WHERE apt_id = #{aptId}
+          AND use_yn = 'Y'
+    </select>
+
+</mapper>

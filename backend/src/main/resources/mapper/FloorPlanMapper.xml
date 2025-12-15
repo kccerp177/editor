@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.floorplan.mapper.FloorPlanMapper">
+
+    <!-- Result Map -->
+    <resultMap id="FloorPlanResultMap" type="com.floorplan.entity.FloorPlan">
+        <id property="aptAreaId" column="apt_area_id"/>
+        <result property="aptId" column="apt_id"/>
+        <result property="aptAreaName" column="apt_area_name"/>
+        <result property="aptComplexName" column="apt_complex_name"/>
+        <result property="exclusiveAreaPy" column="exclusive_area_py"/>
+        <result property="exclusiveAreaM2" column="exclusive_area_m2"/>
+        <result property="supplyAreaPy" column="supply_area_py"/>
+        <result property="supplyAreaM2" column="supply_area_m2"/>
+        <result property="roomCnt" column="room_cnt"/>
+        <result property="bathroomCnt" column="bathroom_cnt"/>
+        <result property="imgSourceUrl" column="img_source_url"/>
+        <result property="imgFilePath" column="img_file_path"/>
+        <result property="floorJson2d" column="2d_floor_json"/>
+        <result property="useYn" column="use_yn"/>
+        <result property="createdDt" column="created_dt"/>
+        <result property="updatedAt" column="updated_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="updatedBy" column="updated_by"/>
+    </resultMap>
+
+    <!-- apt_id로 평면도 목록 조회 -->
+    <select id="findByAptId" resultMap="FloorPlanResultMap">
+        SELECT
+            apt_area_id,
+            apt_id,
+            apt_area_name,
+            apt_complex_name,
+            exclusive_area_py,
+            exclusive_area_m2,
+            supply_area_py,
+            supply_area_m2,
+            room_cnt,
+            bathroom_cnt,
+            img_source_url,
+            img_file_path,
+            `2d_floor_json`,
+            use_yn,
+            created_dt,
+            updated_at,
+            created_by,
+            updated_by
+        FROM floor_plan
+        WHERE apt_id = #{aptId}
+          AND use_yn = 'Y'
+        ORDER BY apt_area_name
+    </select>
+
+</mapper>
